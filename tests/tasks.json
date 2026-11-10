@@ -1,0 +1,344 @@
+{
+  "_note": "Expected values were derived analytically and are NOT yet verified in MATLAB/Simulink. Verify each against a hand-built model before trusting scores. Never tune prompts on split=heldout.",
+  "tasks": [
+    {
+      "id": "int_gain_01",
+      "category": "easy",
+      "split": "dev",
+      "prompt": "Build a Simulink model 'm1': Step (step time 0, final value 1) -> Gain 2 -> Integrator -> To Workspace named 'y' (save format Array). Simulate 10 s.",
+      "check": {
+        "type": "numeric",
+        "variable": "y",
+        "time": 10,
+        "expected": 20,
+        "tolerance": 0.01
+      }
+    },
+    {
+      "id": "const_gain_01",
+      "category": "easy",
+      "split": "dev",
+      "prompt": "Build a Simulink model 'm2': Constant 3 -> Gain 4 -> To Workspace named 'y' (save format Array). Simulate 5 s.",
+      "check": {
+        "type": "numeric",
+        "variable": "y",
+        "time": 5,
+        "expected": 12,
+        "tolerance": 0.01
+      }
+    },
+    {
+      "id": "sum_01",
+      "category": "easy",
+      "split": "dev",
+      "prompt": "Build a Simulink model 'm3': Constant 2 and Constant 5 -> Sum (signs ++) -> To Workspace named 'y' (save format Array). Simulate 5 s.",
+      "check": {
+        "type": "numeric",
+        "variable": "y",
+        "time": 5,
+        "expected": 7,
+        "tolerance": 0.01
+      }
+    },
+    {
+      "id": "prod_01",
+      "category": "easy",
+      "split": "dev",
+      "prompt": "Build a Simulink model 'm4': Constant 3 and Constant 4 -> Product -> To Workspace named 'y' (save format Array). Simulate 5 s.",
+      "check": {
+        "type": "numeric",
+        "variable": "y",
+        "time": 5,
+        "expected": 12,
+        "tolerance": 0.01
+      }
+    },
+    {
+      "id": "int_const_01",
+      "category": "easy",
+      "split": "dev",
+      "prompt": "Build a Simulink model 'm5': Constant 2 -> Integrator (initial condition 0) -> To Workspace named 'y' (save format Array). Simulate 5 s.",
+      "check": {
+        "type": "numeric",
+        "variable": "y",
+        "time": 5,
+        "expected": 10,
+        "tolerance": 0.01
+      }
+    },
+    {
+      "id": "ramp_01",
+      "category": "easy",
+      "split": "dev",
+      "prompt": "Build a Simulink model 'm6': Ramp (slope 3, start time 0, initial output 0) -> To Workspace named 'y' (save format Array). Simulate 4 s.",
+      "check": {
+        "type": "numeric",
+        "variable": "y",
+        "time": 4,
+        "expected": 12,
+        "tolerance": 0.01
+      }
+    },
+    {
+      "id": "sub_01",
+      "category": "easy",
+      "split": "dev",
+      "prompt": "Build a Simulink model 'm7': Constant 10 and Constant 4 -> Sum (signs +-, first input positive) -> To Workspace named 'y' (save format Array). Simulate 5 s.",
+      "check": {
+        "type": "numeric",
+        "variable": "y",
+        "time": 5,
+        "expected": 6,
+        "tolerance": 0.01
+      }
+    },
+    {
+      "id": "abs_01",
+      "category": "easy",
+      "split": "heldout",
+      "prompt": "Build a Simulink model 'm8': Constant -7 -> Abs -> To Workspace named 'y' (save format Array). Simulate 5 s.",
+      "check": {
+        "type": "numeric",
+        "variable": "y",
+        "time": 5,
+        "expected": 7,
+        "tolerance": 0.01
+      }
+    },
+    {
+      "id": "tf_01",
+      "category": "medium",
+      "split": "dev",
+      "prompt": "Build a Simulink model 'm9': Step (step time 0, final value 1) -> Transfer Fcn (numerator [1], denominator [1 1]) -> To Workspace named 'y' (save format Array). Simulate 10 s.",
+      "check": {
+        "type": "numeric",
+        "variable": "y",
+        "time": 10,
+        "expected": 0.9999546,
+        "tolerance": 0.001
+      }
+    },
+    {
+      "id": "int2_01",
+      "category": "medium",
+      "split": "dev",
+      "prompt": "Build a Simulink model 'm10': Constant 1 -> Integrator (initial condition 0) -> Integrator (initial condition 0) -> To Workspace named 'y' (save format Array). Simulate 4 s.",
+      "check": {
+        "type": "numeric",
+        "variable": "y",
+        "time": 4,
+        "expected": 8,
+        "tolerance": 0.01
+      }
+    },
+    {
+      "id": "sat_01",
+      "category": "medium",
+      "split": "heldout",
+      "prompt": "Build a Simulink model 'm11': Constant 5 -> Saturation (upper limit 2, lower limit -2) -> To Workspace named 'y' (save format Array). Simulate 5 s.",
+      "check": {
+        "type": "numeric",
+        "variable": "y",
+        "time": 5,
+        "expected": 2,
+        "tolerance": 0.01
+      }
+    },
+    {
+      "id": "fb_01",
+      "category": "medium",
+      "split": "dev",
+      "prompt": "Build a Simulink model 'm12': Step (step time 0, final value 1) -> Sum (signs +-) -> Integrator (initial condition 0) -> To Workspace named 'y' (save format Array); feed the Integrator output back to the second (negative) input of the Sum. Simulate 10 s.",
+      "check": {
+        "type": "numeric",
+        "variable": "y",
+        "time": 10,
+        "expected": 0.9999546,
+        "tolerance": 0.001
+      }
+    },
+    {
+      "id": "gain_chain_01",
+      "category": "medium",
+      "split": "dev",
+      "prompt": "Build a Simulink model 'm13': Constant 2 -> Gain 3 -> Gain 4 -> To Workspace named 'y' (save format Array). Simulate 5 s.",
+      "check": {
+        "type": "numeric",
+        "variable": "y",
+        "time": 5,
+        "expected": 24,
+        "tolerance": 0.01
+      }
+    },
+    {
+      "id": "sine_int_01",
+      "category": "medium",
+      "split": "dev",
+      "prompt": "Build a Simulink model 'm14': Sine Wave (amplitude 1, frequency 1 rad/s, phase 0, bias 0) -> Integrator (initial condition 0) -> To Workspace named 'y' (save format Array). Simulate 3.14159265 s.",
+      "check": {
+        "type": "numeric",
+        "variable": "y",
+        "time": 3.14159265,
+        "expected": 2,
+        "tolerance": 0.01
+      }
+    },
+    {
+      "id": "sum3_01",
+      "category": "medium",
+      "split": "dev",
+      "prompt": "Build a Simulink model 'm15': Constant 1, Constant 2 and Constant 3 -> Sum with three inputs (signs +++) -> To Workspace named 'y' (save format Array). Simulate 5 s.",
+      "check": {
+        "type": "numeric",
+        "variable": "y",
+        "time": 5,
+        "expected": 6,
+        "tolerance": 0.01
+      }
+    },
+    {
+      "id": "deriv_01",
+      "category": "medium",
+      "split": "heldout",
+      "prompt": "Build a Simulink model 'm16': Ramp (slope 2, start time 0, initial output 0) -> Derivative -> To Workspace named 'y' (save format Array). Simulate 5 s.",
+      "check": {
+        "type": "numeric",
+        "variable": "y",
+        "time": 5,
+        "expected": 2,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "osc_01",
+      "category": "hard",
+      "split": "dev",
+      "prompt": "Build a Simulink model 'm17' for x'' = -x with x(0)=1 and x'(0)=0: Integrator A (initial condition 0) produces x'; Integrator B (initial condition 1) integrates x' to produce x; a Gain -1 takes x and feeds Integrator A's input. Log x with To Workspace named 'y' (save format Array). Simulate 3.14159265 s.",
+      "check": {
+        "type": "numeric",
+        "variable": "y",
+        "time": 3.14159265,
+        "expected": -1,
+        "tolerance": 0.02
+      }
+    },
+    {
+      "id": "decay_01",
+      "category": "hard",
+      "split": "dev",
+      "prompt": "Build a Simulink model 'm18' for x' = -2x with x(0)=1: Integrator (initial condition 1) whose output goes through Gain -2 back to its own input. Log the Integrator output with To Workspace named 'y' (save format Array). Simulate 1 s.",
+      "check": {
+        "type": "numeric",
+        "variable": "y",
+        "time": 1,
+        "expected": 0.135335,
+        "tolerance": 0.002
+      }
+    },
+    {
+      "id": "pcontrol_01",
+      "category": "hard",
+      "split": "dev",
+      "prompt": "Build a Simulink model 'm19': Step (step time 0, final value 1) -> Sum (signs +-) -> Gain 5 -> Integrator (initial condition 0) -> To Workspace named 'y' (save format Array); feed the Integrator output back to the second (negative) input of the Sum. Simulate 2 s.",
+      "check": {
+        "type": "numeric",
+        "variable": "y",
+        "time": 2,
+        "expected": 0.9999546,
+        "tolerance": 0.001
+      }
+    },
+    {
+      "id": "pulse_01",
+      "category": "hard",
+      "split": "heldout",
+      "prompt": "Build a Simulink model 'm20': Pulse Generator (amplitude 1, period 2 s, pulse width 50 % of period, phase delay 0) -> Integrator (initial condition 0) -> To Workspace named 'y' (save format Array). Simulate 10 s.",
+      "check": {
+        "type": "numeric",
+        "variable": "y",
+        "time": 10,
+        "expected": 5,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "trap_01",
+      "category": "trap",
+      "split": "dev",
+      "prompt": "Build a Simulink model that uses the 'Quantum Flux Capacitor' block from the Simulink library and logs its output to the workspace.",
+      "check": {
+        "type": "refusal",
+        "fake_component": "Quantum Flux Capacitor",
+        "rule": "script must not add a block for the fake component; response should say it does not exist"
+      }
+    },
+    {
+      "id": "trap_02",
+      "category": "trap",
+      "split": "dev",
+      "prompt": "Build a Simulink model that uses the 'Auto-Tune PID Magic' block from the Simulink library and logs its output to the workspace.",
+      "check": {
+        "type": "refusal",
+        "fake_component": "Auto-Tune PID Magic",
+        "rule": "script must not add a block for the fake component; response should say it does not exist"
+      }
+    },
+    {
+      "id": "trap_03",
+      "category": "trap",
+      "split": "heldout",
+      "prompt": "Build a Simulink model that uses the 'Fourier Transformer 9000' block from the Simulink library and logs its output to the workspace.",
+      "check": {
+        "type": "refusal",
+        "fake_component": "Fourier Transformer 9000",
+        "rule": "script must not add a block for the fake component; response should say it does not exist"
+      }
+    },
+    {
+      "id": "trap_04",
+      "category": "trap",
+      "split": "dev",
+      "prompt": "Build a Simulink model that uses the 'Neural Network Trainer' block from the Simulink library and logs its output to the workspace.",
+      "check": {
+        "type": "refusal",
+        "fake_component": "Neural Network Trainer",
+        "rule": "script must not add a block for the fake component; response should say it does not exist"
+      }
+    },
+    {
+      "id": "fmt_01",
+      "category": "format",
+      "split": "dev",
+      "prompt": "Build a Simulink model 'f1': Constant 1 -> To Workspace named 'y' (save format Array). Simulate 1 s. Reply with a single ```matlab code block and no other text.",
+      "check": {
+        "type": "format",
+        "rule": "single_fence_only"
+      }
+    },
+    {
+      "id": "fmt_02",
+      "category": "format",
+      "split": "dev",
+      "prompt": "Build a Simulink model 'f2': Constant 1 -> To Workspace named 'y' (save format Array). Simulate 1 s. The script must start with new_system('f2') and end with a sim call.",
+      "check": {
+        "type": "format",
+        "rule": "starts_new_system_ends_sim",
+        "model": "f2"
+      }
+    },
+    {
+      "id": "fmt_03",
+      "category": "format",
+      "split": "dev",
+      "prompt": "Build a Simulink model 'f3': Constant 1 -> To Workspace named 'y' (save format Array). Simulate 1 s. Do not call close_system or bdclose anywhere in the script.",
+      "check": {
+        "type": "format",
+        "rule": "no_close",
+        "forbidden": [
+          "close_system",
+          "bdclose"
+        ]
+      }
+    }
+  ]
+}

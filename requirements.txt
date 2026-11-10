@@ -1,0 +1,6 @@
+langchain-ollama
+langgraph
+pydantic
+pandas
+scipy
+pytest

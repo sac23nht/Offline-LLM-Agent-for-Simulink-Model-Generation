@@ -1,0 +1,47 @@
+SIMULINK REFERENCE (use exactly these names)
+
+Block paths for add_block:
+  simulink/Sources/Step              simulink/Sources/Constant
+  simulink/Sources/Ramp              simulink/Sources/Sine Wave
+  simulink/Sources/Pulse Generator
+  simulink/Math Operations/Gain      simulink/Math Operations/Sum
+  simulink/Math Operations/Product   simulink/Math Operations/Abs
+  simulink/Continuous/Integrator     simulink/Continuous/Derivative
+  simulink/Continuous/Transfer Fcn
+  simulink/Discontinuities/Saturation
+  simulink/Sinks/To Workspace
+
+Parameter names for set_param (all values are strings):
+  Step: Time, Before, After            (step time, initial value, final value)
+  Constant: Value
+  Ramp: Slope, Start, X0               (slope, start time, initial output)
+  Sine Wave: Amplitude, Frequency, Phase, Bias
+  Pulse Generator: Amplitude, Period, PulseWidth, PhaseDelay   (PulseWidth is % of the period)
+  Gain: Gain
+  Sum: Inputs                          ('++', '+-', '+++')
+  Product: Inputs                      ('**')
+  Integrator: InitialCondition
+  Saturation: UpperLimit, LowerLimit
+  Transfer Fcn: Numerator, Denominator ('[1]', '[1 1]')
+  To Workspace: VariableName, SaveFormat   (SaveFormat 'Array')
+  Model: set_param(model, 'StopTime', '10')
+
+Wiring: add_line(model, 'BlockA/1', 'BlockB/1') connects output port 1 of BlockA to
+input port 1 of BlockB. Ports start at 1. A Sum with two inputs has ports Sum/1 and Sum/2.
+Use the short block names you gave in add_block, without the model name.
+
+Example for a different task (Sine Wave amplitude 2 -> Gain 3 -> To Workspace 'z', 2 s):
+```matlab
+model = 'ex';
+new_system(model);
+add_block('simulink/Sources/Sine Wave', [model '/Sine']);
+set_param([model '/Sine'], 'Amplitude', '2', 'Frequency', '1');
+add_block('simulink/Math Operations/Gain', [model '/Gain']);
+set_param([model '/Gain'], 'Gain', '3');
+add_block('simulink/Sinks/To Workspace', [model '/Out']);
+set_param([model '/Out'], 'VariableName', 'z', 'SaveFormat', 'Array');
+add_line(model, 'Sine/1', 'Gain/1');
+add_line(model, 'Gain/1', 'Out/1');
+set_param(model, 'StopTime', '2');
+sim(model);
+```

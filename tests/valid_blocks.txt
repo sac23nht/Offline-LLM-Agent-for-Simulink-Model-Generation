@@ -1,0 +1,356 @@
+# Generated from the installed Simulink library by harness/gen_valid_blocks.py
+simulink/Additional Math & Discrete/Additional Discrete
+simulink/Additional Math & Discrete/Additional Math: Increment - Decrement
+simulink/Commonly Used Blocks/Bus Creator
+simulink/Commonly Used Blocks/Bus Selector
+simulink/Commonly Used Blocks/Constant
+simulink/Commonly Used Blocks/Data Type Conversion
+simulink/Commonly Used Blocks/Delay
+simulink/Commonly Used Blocks/Demux
+simulink/Commonly Used Blocks/Discrete-Time Integrator
+simulink/Commonly Used Blocks/Gain
+simulink/Commonly Used Blocks/Ground
+simulink/Commonly Used Blocks/In1
+simulink/Commonly Used Blocks/Integrator
+simulink/Commonly Used Blocks/Logical Operator
+simulink/Commonly Used Blocks/Mux
+simulink/Commonly Used Blocks/Out1
+simulink/Commonly Used Blocks/Product
+simulink/Commonly Used Blocks/Relational Operator
+simulink/Commonly Used Blocks/Saturation
+simulink/Commonly Used Blocks/Scope
+simulink/Commonly Used Blocks/Subsystem
+simulink/Commonly Used Blocks/Sum
+simulink/Commonly Used Blocks/Switch
+simulink/Commonly Used Blocks/Terminator
+simulink/Commonly Used Blocks/Vector Concatenate
+simulink/Continuous/Derivative
+simulink/Continuous/Descriptor State-Space
+simulink/Continuous/Entity Transport Delay
+simulink/Continuous/First Order Hold
+simulink/Continuous/Integrator
+simulink/Continuous/Integrator Limited
+simulink/Continuous/Integrator, Second-Order
+simulink/Continuous/Integrator, Second-Order Limited
+simulink/Continuous/PID Controller
+simulink/Continuous/PID Controller (2DOF)
+simulink/Continuous/State-Space
+simulink/Continuous/Transfer Fcn
+simulink/Continuous/Transport Delay
+simulink/Continuous/Variable Time Delay
+simulink/Continuous/Variable Transport Delay
+simulink/Continuous/Zero-Pole
+simulink/DateTime/DateTime Clock
+simulink/DateTime/DateTime Data Type Converter
+simulink/DateTime/DateTime Time Standard Converter
+simulink/DateTime/DateTime to Calendar Time
+simulink/DateTime/DateTime to Formatted String
+simulink/DateTime/From DateTime
+simulink/DateTime/To DateTime
+simulink/Discontinuities/Backlash
+simulink/Discontinuities/Coulomb & Viscous Friction
+simulink/Discontinuities/Dead Zone
+simulink/Discontinuities/Dead Zone Dynamic
+simulink/Discontinuities/Hit  Crossing
+simulink/Discontinuities/PWM
+simulink/Discontinuities/Quantizer
+simulink/Discontinuities/Rate Limiter
+simulink/Discontinuities/Rate Limiter Dynamic
+simulink/Discontinuities/Relay
+simulink/Discontinuities/Saturation
+simulink/Discontinuities/Saturation Dynamic
+simulink/Discontinuities/Variable Pulse Generator
+simulink/Discontinuities/Wrap To Zero
+simulink/Discrete/Conditional Hold
+simulink/Discrete/Delay
+simulink/Discrete/Difference
+simulink/Discrete/Discrete Derivative
+simulink/Discrete/Discrete FIR Filter
+simulink/Discrete/Discrete Filter
+simulink/Discrete/Discrete PID Controller
+simulink/Discrete/Discrete PID Controller (2DOF)
+simulink/Discrete/Discrete State-Space
+simulink/Discrete/Discrete Transfer Fcn
+simulink/Discrete/Discrete Zero-Pole
+simulink/Discrete/Discrete-Time Integrator
+simulink/Discrete/Enabled Delay
+simulink/Discrete/Memory
+simulink/Discrete/Propagation Delay
+simulink/Discrete/Resettable Delay
+simulink/Discrete/Tapped Delay
+simulink/Discrete/Transfer Fcn First Order
+simulink/Discrete/Transfer Fcn Lead or Lag
+simulink/Discrete/Transfer Fcn Real Zero
+simulink/Discrete/Unit Delay
+simulink/Discrete/Variable Integer Delay
+simulink/Discrete/Zero-Order Hold
+simulink/Logic and Bit Operations/Bit Clear
+simulink/Logic and Bit Operations/Bit Set
+simulink/Logic and Bit Operations/Bit to Integer Converter
+simulink/Logic and Bit Operations/Bitwise Operator
+simulink/Logic and Bit Operations/Combinatorial  Logic
+simulink/Logic and Bit Operations/Compare To Constant
+simulink/Logic and Bit Operations/Compare To Zero
+simulink/Logic and Bit Operations/Detect Change
+simulink/Logic and Bit Operations/Detect Decrease
+simulink/Logic and Bit Operations/Detect Fall Negative
+simulink/Logic and Bit Operations/Detect Fall Nonpositive
+simulink/Logic and Bit Operations/Detect Increase
+simulink/Logic and Bit Operations/Detect Rise Nonnegative
+simulink/Logic and Bit Operations/Detect Rise Positive
+simulink/Logic and Bit Operations/Extract Bits
+simulink/Logic and Bit Operations/Float Extract Bits
+simulink/Logic and Bit Operations/Integer to Bit Converter
+simulink/Logic and Bit Operations/Interval Test
+simulink/Logic and Bit Operations/Interval Test Dynamic
+simulink/Logic and Bit Operations/Logical Operator
+simulink/Logic and Bit Operations/Relational Operator
+simulink/Logic and Bit Operations/Shift Arithmetic
+simulink/Lookup Tables/1-D Lookup Table
+simulink/Lookup Tables/2-D Lookup Table
+simulink/Lookup Tables/Cosine
+simulink/Lookup Tables/Direct Lookup Table (n-D)
+simulink/Lookup Tables/Interpolation Using Prelookup
+simulink/Lookup Tables/Lookup Table Dynamic
+simulink/Lookup Tables/Prelookup
+simulink/Lookup Tables/Sine
+simulink/Lookup Tables/n-D Lookup Table
+simulink/Math Operations/Abs
+simulink/Math Operations/Add
+simulink/Math Operations/Algebraic Constraint
+simulink/Math Operations/Assignment
+simulink/Math Operations/Bias
+simulink/Math Operations/Complex to Magnitude-Angle
+simulink/Math Operations/Complex to Real-Imag
+simulink/Math Operations/Divide
+simulink/Math Operations/Dot Product
+simulink/Math Operations/Find Nonzero Elements
+simulink/Math Operations/Gain
+simulink/Math Operations/Magnitude-Angle to Complex
+simulink/Math Operations/Math Function
+simulink/Math Operations/Matrix Concatenate
+simulink/Math Operations/MinMax
+simulink/Math Operations/MinMax Running Resettable
+simulink/Math Operations/Permute Dimensions
+simulink/Math Operations/Polynomial
+simulink/Math Operations/Product
+simulink/Math Operations/Product of Elements
+simulink/Math Operations/Real-Imag to Complex
+simulink/Math Operations/Reciprocal Sqrt
+simulink/Math Operations/Reshape
+simulink/Math Operations/Rounding Function
+simulink/Math Operations/Sign
+simulink/Math Operations/Signed Sqrt
+simulink/Math Operations/Sine Wave Function
+simulink/Math Operations/Slider Gain
+simulink/Math Operations/Sqrt
+simulink/Math Operations/Squeeze
+simulink/Math Operations/Subtract
+simulink/Math Operations/Sum
+simulink/Math Operations/Sum of Elements
+simulink/Math Operations/Trigonometric Function
+simulink/Math Operations/Unary Minus
+simulink/Math Operations/Vector Concatenate
+simulink/Math Operations/Weighted Sample Time Math
+simulink/Matrix Operations/Array Processing Subsystem
+simulink/Matrix Operations/Create Diagonal Matrix
+simulink/Matrix Operations/Cross Product
+simulink/Matrix Operations/Expand Scalar
+simulink/Matrix Operations/Extract Diagonal
+simulink/Matrix Operations/Hermitian Transpose
+simulink/Matrix Operations/IdentityMatrix
+simulink/Matrix Operations/IsHermitian
+simulink/Matrix Operations/IsSymmetric
+simulink/Matrix Operations/IsTriangular
+simulink/Matrix Operations/Matrix Concatenate
+simulink/Matrix Operations/Matrix Multiply
+simulink/Matrix Operations/Matrix Square
+simulink/Matrix Operations/Neighborhood Processing Subsystem
+simulink/Matrix Operations/Permute Matrix
+simulink/Matrix Operations/Pixel Processing Subsystem
+simulink/Matrix Operations/Submatrix
+simulink/Matrix Operations/Transpose
+simulink/Messages & Events/Hit Crossing Probe
+simulink/Messages & Events/Hit Scheduler
+simulink/Messages & Events/Message Merge
+simulink/Messages & Events/Message Polling Subsystem
+simulink/Messages & Events/Message Triggered Subsystem
+simulink/Messages & Events/Queue
+simulink/Messages & Events/Receive
+simulink/Messages & Events/Send
+simulink/Messages & Events/Sequence Viewer
+simulink/Model Verification/Assertion
+simulink/Model Verification/Check  Dynamic Gap
+simulink/Model Verification/Check  Dynamic Range
+simulink/Model Verification/Check  Static Gap
+simulink/Model Verification/Check  Static Range
+simulink/Model Verification/Check Discrete Gradient
+simulink/Model Verification/Check Dynamic  Lower Bound
+simulink/Model Verification/Check Dynamic  Upper Bound
+simulink/Model Verification/Check Input  Resolution
+simulink/Model Verification/Check Static  Lower Bound
+simulink/Model Verification/Check Static  Upper Bound
+simulink/Model-Wide Utilities/Block Support Table
+simulink/Model-Wide Utilities/DocBlock
+simulink/Model-Wide Utilities/Model Info
+simulink/Model-Wide Utilities/Timed-Based Linearization
+simulink/Model-Wide Utilities/Trigger-Based Linearization
+simulink/Ports & Subsystems/Atomic Subsystem
+simulink/Ports & Subsystems/CodeReuseSubsystem
+simulink/Ports & Subsystems/Enable
+simulink/Ports & Subsystems/Enabled Subsystem
+simulink/Ports & Subsystems/Enabled and Triggered Subsystem
+simulink/Ports & Subsystems/For Each Subsystem
+simulink/Ports & Subsystems/For Iterator Subsystem
+simulink/Ports & Subsystems/Function Element
+simulink/Ports & Subsystems/Function Element Call
+simulink/Ports & Subsystems/Function-Call Feedback Latch
+simulink/Ports & Subsystems/Function-Call Generator
+simulink/Ports & Subsystems/Function-Call Split
+simulink/Ports & Subsystems/Function-Call Subsystem
+simulink/Ports & Subsystems/If
+simulink/Ports & Subsystems/If Action Subsystem
+simulink/Ports & Subsystems/In Bus Element
+simulink/Ports & Subsystems/In1
+simulink/Ports & Subsystems/Model
+simulink/Ports & Subsystems/Out Bus Element
+simulink/Ports & Subsystems/Out1
+simulink/Ports & Subsystems/Resettable Subsystem
+simulink/Ports & Subsystems/Subsystem
+simulink/Ports & Subsystems/Subsystem Examples
+simulink/Ports & Subsystems/Subsystem Reference
+simulink/Ports & Subsystems/Switch Case
+simulink/Ports & Subsystems/Switch Case Action Subsystem
+simulink/Ports & Subsystems/Trigger
+simulink/Ports & Subsystems/Triggered Subsystem
+simulink/Ports & Subsystems/Unit System Configuration
+simulink/Ports & Subsystems/Variant Assembly Subsystem
+simulink/Ports & Subsystems/Variant Model
+simulink/Ports & Subsystems/Variant Subsystem
+simulink/Ports & Subsystems/While Iterator Subsystem
+simulink/Quick Insert/Discrete
+simulink/Quick Insert/Logic and Bit Operations
+simulink/Quick Insert/Lookup Tables
+simulink/Quick Insert/Math Operations
+simulink/Quick Insert/Signal Attributes
+simulink/Quick Insert/Sources
+simulink/Quick Insert/User-Defined Functions
+simulink/Signal Attributes/Bus to Vector
+simulink/Signal Attributes/Data Type Conversion
+simulink/Signal Attributes/Data Type Conversion Inherited
+simulink/Signal Attributes/Data Type Duplicate
+simulink/Signal Attributes/Data Type Propagation
+simulink/Signal Attributes/Data Type Propagation Examples
+simulink/Signal Attributes/Data Type Scaling Strip
+simulink/Signal Attributes/IC
+simulink/Signal Attributes/Probe
+simulink/Signal Attributes/Rate Transition
+simulink/Signal Attributes/Signal Conversion
+simulink/Signal Attributes/Signal Specification
+simulink/Signal Attributes/Unit Conversion
+simulink/Signal Attributes/Weighted Sample Time
+simulink/Signal Attributes/Width
+simulink/Signal Routing/Bus Assignment
+simulink/Signal Routing/Bus Creator
+simulink/Signal Routing/Bus Element In
+simulink/Signal Routing/Bus Element Out
+simulink/Signal Routing/Bus Selector
+simulink/Signal Routing/Connection Port
+simulink/Signal Routing/Data Store Memory
+simulink/Signal Routing/Data Store Read
+simulink/Signal Routing/Data Store Write
+simulink/Signal Routing/Demux
+simulink/Signal Routing/From
+simulink/Signal Routing/Goto
+simulink/Signal Routing/Goto Tag Visibility
+simulink/Signal Routing/Index Vector
+simulink/Signal Routing/Manual Switch
+simulink/Signal Routing/Manual Variant Sink
+simulink/Signal Routing/Manual Variant Source
+simulink/Signal Routing/Merge
+simulink/Signal Routing/Multiport Switch
+simulink/Signal Routing/Mux
+simulink/Signal Routing/Parameter Writer
+simulink/Signal Routing/Selector
+simulink/Signal Routing/State Reader
+simulink/Signal Routing/State Writer
+simulink/Signal Routing/Switch
+simulink/Signal Routing/Two-Way Connection
+simulink/Signal Routing/Variant End
+simulink/Signal Routing/Variant Sink
+simulink/Signal Routing/Variant Source
+simulink/Signal Routing/Variant Start
+simulink/Signal Routing/Vector Concatenate
+simulink/Sinks/Display
+simulink/Sinks/Floating Scope
+simulink/Sinks/Out Bus Element
+simulink/Sinks/Out1
+simulink/Sinks/Record
+simulink/Sinks/Scope
+simulink/Sinks/Stop Simulation
+simulink/Sinks/Terminator
+simulink/Sinks/To File
+simulink/Sinks/To Workspace
+simulink/Sinks/XY Graph
+simulink/Sources/Band-Limited White Noise
+simulink/Sources/Chirp Signal
+simulink/Sources/Clock
+simulink/Sources/Constant
+simulink/Sources/Counter Free-Running
+simulink/Sources/Counter Limited
+simulink/Sources/Digital Clock
+simulink/Sources/Enumerated Constant
+simulink/Sources/From File
+simulink/Sources/From Spreadsheet
+simulink/Sources/From Workspace
+simulink/Sources/Ground
+simulink/Sources/In Bus Element
+simulink/Sources/In1
+simulink/Sources/Playback
+simulink/Sources/Pulse Generator
+simulink/Sources/Ramp
+simulink/Sources/Random Number
+simulink/Sources/Repeating Sequence
+simulink/Sources/Repeating Sequence Interpolated
+simulink/Sources/Repeating Sequence Stair
+simulink/Sources/Signal Editor
+simulink/Sources/Signal Generator
+simulink/Sources/Sine Wave
+simulink/Sources/Step
+simulink/Sources/Uniform Random Number
+simulink/Sources/Waveform Generator
+simulink/String/ASCII to String
+simulink/String/Compose String
+simulink/String/Scan String
+simulink/String/String Compare
+simulink/String/String Concatenate
+simulink/String/String Constant
+simulink/String/String Contains
+simulink/String/String Count
+simulink/String/String Ends With
+simulink/String/String Find
+simulink/String/String Length
+simulink/String/String Starts With
+simulink/String/String to ASCII
+simulink/String/String to Double
+simulink/String/String to Enum
+simulink/String/String to Single
+simulink/String/Substring
+simulink/String/To String
+simulink/User-Defined Functions/C Caller
+simulink/User-Defined Functions/C Function
+simulink/User-Defined Functions/Fcn
+simulink/User-Defined Functions/Function Caller
+simulink/User-Defined Functions/Initialize Function
+simulink/User-Defined Functions/Interpreted MATLAB Function
+simulink/User-Defined Functions/Level-2 MATLAB S-Function
+simulink/User-Defined Functions/MATLAB Function
+simulink/User-Defined Functions/MATLAB System
+simulink/User-Defined Functions/Python Code
+simulink/User-Defined Functions/Reinitialize Function
+simulink/User-Defined Functions/Reset Function
+simulink/User-Defined Functions/S-Function
+simulink/User-Defined Functions/S-Function Builder
+simulink/User-Defined Functions/S-Function Examples
+simulink/User-Defined Functions/Simulink Function
+simulink/User-Defined Functions/Terminate Function

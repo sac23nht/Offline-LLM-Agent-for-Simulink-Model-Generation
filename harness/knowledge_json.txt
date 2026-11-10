@@ -1,0 +1,38 @@
+SIMULINK REFERENCE (use exactly these names)
+
+Block types for the 'type' field:
+  simulink/Sources/Step              simulink/Sources/Constant
+  simulink/Sources/Ramp              simulink/Sources/Sine Wave
+  simulink/Sources/Pulse Generator
+  simulink/Math Operations/Gain      simulink/Math Operations/Sum
+  simulink/Math Operations/Product   simulink/Math Operations/Abs
+  simulink/Continuous/Integrator     simulink/Continuous/Derivative
+  simulink/Continuous/Transfer Fcn
+  simulink/Discontinuities/Saturation
+  simulink/Sinks/To Workspace
+
+Parameter names for the 'params' list (every value is a string):
+  Step: Time, Before, After            (step time, initial value, final value)
+  Constant: Value
+  Ramp: Slope, Start, X0               (slope, start time, initial output)
+  Sine Wave: Amplitude, Frequency, Phase, Bias
+  Pulse Generator: Amplitude, Period, PulseWidth, PhaseDelay   (PulseWidth is % of the period)
+  Gain: Gain
+  Sum: Inputs                          ('++', '+-', '+++')
+  Product: Inputs                      ('**')
+  Integrator: InitialCondition
+  Saturation: UpperLimit, LowerLimit
+  Transfer Fcn: Numerator, Denominator ('[1]', '[1 1]')
+  To Workspace: VariableName, SaveFormat   (SaveFormat 'Array')
+
+Lines: 'src' is "BlockName/outputPort" and 'dst' is "BlockName/inputPort". Ports start at 1.
+Use the short names you gave in 'name'. A Sum with Inputs '+-' has input ports 1 and 2.
+Each input port can receive only one line.
+
+Example for a different task (Sine Wave amplitude 2 -> Gain 3 -> To Workspace 'z', 2 s):
+{"blocks": [
+  {"name": "Sine", "type": "simulink/Sources/Sine Wave", "params": [{"name": "Amplitude", "value": "2"}, {"name": "Frequency", "value": "1"}]},
+  {"name": "Gain", "type": "simulink/Math Operations/Gain", "params": [{"name": "Gain", "value": "3"}]},
+  {"name": "Out", "type": "simulink/Sinks/To Workspace", "params": [{"name": "VariableName", "value": "z"}, {"name": "SaveFormat", "value": "Array"}]}],
+ "lines": [{"src": "Sine/1", "dst": "Gain/1"}, {"src": "Gain/1", "dst": "Out/1"}],
+ "stop_time": 2}
