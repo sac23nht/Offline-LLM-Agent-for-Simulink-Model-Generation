@@ -5,7 +5,9 @@ runs it in MATLAB, sends any errors back to the model, and logs tokens and time 
 It compares models and two output styles on the same 16 benchmark tasks:
 
 - **code mode**: the model writes a MATLAB script.
-- **json mode**: the model returns a JSON spec (checked with Pydantic) and our code writes the MATLAB.
+- **json mode**: the model returns a JSON spec (checked with Pydantic) and our code writes the MATLAB. Before MATLAB runs,
+  the spec is also checked for real block types, allowed parameter names and value formats, ports that exist,
+  input ports connected twice, and well-formed block names and line ends.
 
 ```
 generate  ->  validate  --(problems found)-->  record  --(attempts left, not stuck)-->  generate
@@ -96,7 +98,7 @@ tasks are skipped. Every attempt is appended to `results/run_log.jsonl`.
 | Option | Meaning |
 |---|---|
 | `--knowledge` | add `harness/knowledge.txt` (or `knowledge_json.txt`) with real block and parameter names to the prompt |
-| `--suggest` | add "did you mean ..." hints to error messages |
+| `--suggest` | add "did you mean ..." hints to error messages (block types, and parameter names in json mode); off in the results below |
 | `--mode json` | structured-output mode instead of code mode |
 | `--model NAME` / `--models A,B` | one model, or several run one after another |
 | `--max-iter N` | attempts per task (default 3) |
@@ -108,6 +110,8 @@ tasks are skipped. Every attempt is appended to `results/run_log.jsonl`.
 One row per setting: **solved %** (ran and gave the expected value), **ran but wrong %**, **stuck/failed %**,
 how many attempts the validator rejected, tokens per solved task, and average seconds per task.
 Seconds depend on the machine and what else it is running; tokens are the better comparison.
+The validator column is not comparable across modes: code mode only checks block names, json mode also checks
+parameters, ports and duplicate inputs.
 
 ## Results so far (16 dev tasks, 3 attempts, temperature 0, seed 42, CPU laptop)
 
@@ -118,7 +122,7 @@ Seconds depend on the machine and what else it is running; tokens are the better
 | qwen2.5:3b | code | 43.8% | 0% | 56.2% |
 | qwen2.5:3b | json | 62.5% | 12.5% | 25.0% |
 
-Small sample (16 tasks, one seed): one task is 6.25 percentage points. Five more tasks are held out and not yet used.
+Small sample (16 tasks, one seed): one task is 6.25 percentage points. Five more tasks are held out and not yet used (4 numeric, 1 refusal).
 Some expected values in `tests/tasks.json` were derived by hand and not yet checked in MATLAB.
 
 ## Project layout
@@ -127,7 +131,7 @@ Some expected values in `tests/tasks.json` were derived by hand and not yet chec
 harness/graph.py            the pipeline (LangGraph) and the command line
 harness/tools.py            prompts, Ollama calls, MATLAB runner, answer check, logging
 harness/validators.py       pull code out of a reply, flag invented block paths
-harness/spec.py             json mode: Pydantic schema, checks, MATLAB writer
+harness/spec.py             json mode: Pydantic schema, spec checks (types, parameters, ports), MATLAB writer
 harness/knowledge.txt       block and parameter names for code mode (--knowledge)
 harness/knowledge_json.txt  the same for json mode
 harness/report.py           the comparison table
