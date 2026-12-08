@@ -1,129 +1,111 @@
 # Offline LLM Agent for Simulink Model Generation
 
-A local LLM (run with Ollama, fully offline) writes a Simulink model. The pipeline checks the answer,
-runs it in MATLAB, sends any errors back to the model, and logs tokens and time for every attempt.
-It compares models and two output styles on the same 16 benchmark tasks:
+[![tests](https://github.com/sac23nht/Offline-LLM-Agent-for-Simulink-Model-Generation/actions/workflows/tests.yml/badge.svg)](https://github.com/sac23nht/Offline-LLM-Agent-for-Simulink-Model-Generation/actions/workflows/tests.yml)
+![license](https://img.shields.io/badge/license-Apache--2.0-blue)
 
-- **code mode**: the model writes a MATLAB script.
-- **json mode**: the model returns a JSON spec (checked with Pydantic) and our code writes the MATLAB. Before MATLAB runs,
-  the spec is also checked for real block types, allowed parameter names and value formats, ports that exist,
-  input ports connected twice, and well-formed block names and line ends.
+A small open-source LLM, running **fully offline** with Ollama, writes a Simulink model. A LangGraph pipeline
+validates the answer, runs it in headless MATLAB, sends any errors back to the model, and logs tokens and time
+for every attempt. The project measures how often 3B models solve the task, which techniques help
+(prompt knowledge, validation, structured output), and what each one costs in tokens.
 
+**Why offline?** Engineering models often hold proprietary design knowledge. With a local model, prompts and
+models never leave the machine, so there is no external copy, and you decide what is logged and stored.
+(This is the motivation for the design. The project does not measure security.)
+
+This is a learning project, built to understand how agent workflows, hallucination handling and LLM
+evaluation fit together. Results are a first measurement, not proof (see [Limitations](#limitations)).
+
+## How it works
+
+```mermaid
+flowchart LR
+    T[tasks.json] --> G
+    O["Ollama<br/>llama3.2:3b, qwen2.5:3b"] <--> G[generate]
+    G --> V[validate]
+    V -- clean --> R["run<br/>headless MATLAB"]
+    V -- errors --> C[record]
+    R --> C
+    C -- "retry, max 3, stop if same error" --> G
+    C --> L[("results/run_log.jsonl")]
 ```
-generate  ->  validate  --(problems found)-->  record  --(attempts left, not stuck)-->  generate
-                 |                                ^
-                 +--(clean)-->  run in MATLAB  ---+
-```
 
-## What you need
+- **generate:** asks the local model. **Code mode:** it writes a MATLAB script. **JSON mode:** it returns a spec
+  that fits a Pydantic schema, and the code writes the MATLAB itself.
+- **validate:** a free check before MATLAB starts (about 40 to 55 s saved per rejected attempt). Code mode checks every
+  block path against the real library list. JSON mode also checks block types, parameter names and value formats,
+  that ports exist, that no input is wired twice, and that names and line ends are well formed.
+- **run:** executes the script headless and compares the logged value with the known answer.
+- **record:** logs the attempt and decides: done, stuck (same error twice), failed (3 attempts) or retry with the errors.
 
-| Tool | Notes |
-|---|---|
-| Python 3.10 or newer | check with `python --version` |
-| Git | to clone the repo |
-| [Ollama](https://ollama.com/download) | runs the models locally |
-| MATLAB with Simulink | used: R2026b, Simulink 26.2. The command `matlab` must work in a terminal |
-| 8 GB RAM or more | a 3B model needs about 2.5 GB, MATLAB another 2-3 GB; close other apps for long runs |
-| About 6 GB free disk | two 3B models are about 4 GB |
+## Results
 
-Developed and tested on Windows 11 with PowerShell. On Linux or macOS the steps are the same except the
-virtual-environment activation line (shown below).
+16 development tasks, 3 attempts per task, temperature 0, seed 42, 3B models on an 8 GB CPU laptop.
 
-## Setup (once)
+![Solved tasks by model and mode](docs/results_solved.png)
 
-**1. Get the code**
+| Model | Mode | Solved | 95% interval | Ran but wrong | Stuck/failed | Tokens per solved task |
+|---|---|---|---|---|---|---|
+| llama3.2:3b | code | 68.8% (11/16) | 44% to 86% | 0% | 31.2% | 2134 |
+| llama3.2:3b | json | 43.8% (7/16) | 23% to 67% | 12.5% | 43.8% | 4798 |
+| qwen2.5:3b | code | 43.8% (7/16) | 23% to 67% | 0% | 56.2% | 4356 |
+| qwen2.5:3b | json | 62.5% (10/16) | 39% to 82% | 12.5% | 25.0% | 2570 |
+
+What the measurements show (details in [docs/FINDINGS.md](docs/FINDINGS.md)):
+
+- **Hallucinated block names:** 7 of 8 block names were invented in the first test. A knowledge sheet in the prompt
+  plus validating every block path brought rejected attempts for invented blocks to 0% across the 16 tasks. The sheet
+  costs about 580 extra prompt tokens per call.
+- **Structured output is model-dependent:** it moved qwen from 43.8% to 62.5% solved with about 41% fewer tokens per
+  solved task, and moved llama from 68.8% to 43.8%.
+- **The intervals overlap heavily.** With 16 tasks, treat the differences as hints to test, not conclusions.
+
+## Quick start
+
+**Without MATLAB or Ollama** (checks the code and rebuilds the table from the committed log):
 ```
 git clone https://github.com/sac23nht/Offline-LLM-Agent-for-Simulink-Model-Generation.git
 cd Offline-LLM-Agent-for-Simulink-Model-Generation
-```
-
-**2. Create a Python environment and install the packages**
-```
 python -m venv .venv
 .venv\Scripts\activate            # Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
+pytest -q                         # tests use a fake model and fake MATLAB
+python harness/report.py          # results table from results/run_log.jsonl
 ```
 
-**3. Download the two models** (needs internet once, about 4 GB)
+**Full runs need** [Ollama](https://ollama.com/download) and MATLAB with Simulink (used: R2026b, Simulink 26.2; the
+command `matlab` must work in a terminal), about 8 GB RAM and 6 GB free disk. Exact versions are in
+[docs/ENVIRONMENT.md](docs/ENVIRONMENT.md).
+
 ```
 ollama pull llama3.2:3b
 ollama pull qwen2.5:3b
-```
-
-**4. Check that MATLAB starts from the terminal**
-```
-matlab -batch "disp(1+1)"
-```
-It should print `2`. If the command is not found, add the folder `...\MATLAB\R20xx\bin` to your PATH and open a new terminal.
-
-**5. Run the tests** (no Ollama or MATLAB needed, they use fakes)
-```
-pytest -q
-```
-Expected: all tests pass.
-
-## Run
-
-Start Ollama first. On Windows it usually runs in the background after installation; check with `ollama list`.
-If it prints an error, run `ollama serve` in a separate terminal and leave that window open.
-
-Run everything from the project folder with the environment active.
-
-**One task, one model** (about 2-4 minutes, most of it MATLAB starting):
-```
-python harness/graph.py int_gain_01 --knowledge
-```
-Expected last lines: `attempt 1: ok  success=True value=20.0`, then a JSON summary with `"success": true`.
-
-**All 16 development tasks, both models, in code mode:**
-```
-python harness/graph.py all --knowledge --models llama3.2:3b,qwen2.5:3b
-```
-
-**The same in json mode (structured output):**
-```
-python harness/graph.py all --knowledge --mode json --models llama3.2:3b,qwen2.5:3b
-```
-
-**Compare all runs in one table:**
-```
+matlab -batch "disp(1+1)"         # should print 2
+python harness/graph.py int_gain_01 --knowledge          # one task, expect value=20.0
+python harness/graph.py all --knowledge --models llama3.2:3b,qwen2.5:3b                  # code mode
+python harness/graph.py all --knowledge --mode json --models llama3.2:3b,qwen2.5:3b      # json mode
 python harness/report.py
 ```
 
-A full run takes hours on a CPU laptop. If it stops, run the same command again with `--resume`; finished
-tasks are skipped. Every attempt is appended to `results/run_log.jsonl`.
+Start Ollama first (`ollama list` should work; otherwise run `ollama serve`). A full run takes hours on a CPU
+laptop; if it stops, repeat the command with `--resume` and finished tasks are skipped. Every attempt is appended
+to `results/run_log.jsonl`.
 
 ### Options
 
 | Option | Meaning |
 |---|---|
 | `--knowledge` | add `harness/knowledge.txt` (or `knowledge_json.txt`) with real block and parameter names to the prompt |
-| `--suggest` | add "did you mean ..." hints to error messages (block types, and parameter names in json mode); off in the results below |
+| `--suggest` | add "did you mean ..." hints to error messages (block types, and parameter names in json mode); off in the results above |
 | `--mode json` | structured-output mode instead of code mode |
 | `--model NAME` / `--models A,B` | one model, or several run one after another |
 | `--max-iter N` | attempts per task (default 3) |
 | `--resume` | with `all`: skip tasks already finished for this setting |
 | `--draw` | print the pipeline as a Mermaid diagram |
 
-### Reading the report
+The report's "attempts rejected by validator" column is not comparable across modes: code mode only checks block
+names, json mode also checks parameters, ports and duplicate inputs.
 
-One row per setting: **solved %** (ran and gave the expected value), **ran but wrong %**, **stuck/failed %**,
-how many attempts the validator rejected, tokens per solved task, and average seconds per task.
-Seconds depend on the machine and what else it is running; tokens are the better comparison.
-The validator column is not comparable across modes: code mode only checks block names, json mode also checks
-parameters, ports and duplicate inputs.
-
-## Results so far (16 dev tasks, 3 attempts, temperature 0, seed 42, CPU laptop)
-
-| Model | Mode | Solved | Ran but wrong | Stuck/failed |
-|---|---|---|---|---|
-| llama3.2:3b | code | 68.8% | 0% | 31.2% |
-| llama3.2:3b | json | 43.8% | 12.5% | 43.8% |
-| qwen2.5:3b | code | 43.8% | 0% | 56.2% |
-| qwen2.5:3b | json | 62.5% | 12.5% | 25.0% |
-
-Small sample (16 tasks, one seed): one task is 6.25 percentage points. Five more tasks are held out and not yet used (4 numeric, 1 refusal).
-Some expected values in `tests/tasks.json` were derived by hand and not yet checked in MATLAB.
+To redraw the chart: `pip install matplotlib` and `python harness/plot_results.py`.
 
 ## Project layout
 
@@ -135,11 +117,34 @@ harness/spec.py             json mode: Pydantic schema, spec checks (types, para
 harness/knowledge.txt       block and parameter names for code mode (--knowledge)
 harness/knowledge_json.txt  the same for json mode
 harness/report.py           the comparison table
+harness/plot_results.py     the results chart with 95% intervals
 harness/gen_valid_blocks.py optional: rebuild tests/valid_blocks.txt from your Simulink install
-tests/tasks.json            27 tasks (20 numeric, 4 refusal, 3 format); the runs use the 16 numeric dev tasks
-tests/test_*.py             unit tests
+tests/tasks.json            27 tasks (20 numeric, 4 refusal, 3 format); 5 held out (4 numeric, 1 refusal)
+tests/test_*.py             32 unit tests
 results/run_log.jsonl       one line per attempt and per task
+docs/                       findings, environment, chart
 ```
+
+## Limitations
+
+- **Small sample:** 16 tasks and one seed, so one task is 6.25 percentage points. At temperature 0 with a fixed seed,
+  rerunning gives the same output, so variance needs temperature above 0 and several seeds. Not done yet.
+- **Toy tasks:** the tasks are short block chains (for example Step, Gain, Integrator). They are not industrial models.
+- **Knowledge sheet covers the tasks' blocks,** so the 0% invented-block result shows what a model does with a reference
+  sheet, not general Simulink knowledge.
+- **Some expected values were derived by hand.** The solved tasks confirm theirs; `fb_01`, `osc_01`, `pcontrol_01` and
+  `sum3_01` are not yet verified in MATLAB.
+- **Held-out tasks are unused,** reserved for one final evaluation.
+- **CPU only:** latency and VRAM on a GPU were not measured. Seconds vary with free memory; token counts are the better comparison.
+- **MATLAB is required** for full runs, so the end-to-end pipeline cannot be reproduced without a license.
+
+## Next steps
+
+- Several seeds with confidence intervals, and the held-out run once.
+- A validator check for unconnected input ports (in all four "ran but wrong" scripts the `To Workspace` block was never wired, which logs 0.0; see `results/examples/`) and parameter-value hints in the validator feedback.
+- Engineering-style tasks with requirement-based checks, instead of block chains.
+- Keep one MATLAB session alive between attempts (start-up is most of the 38 to 55 s per run).
+- LoRA fine-tuning and GPU serving (vLLM) are planned as a separate project.
 
 ## Troubleshooting
 
@@ -154,4 +159,4 @@ results/run_log.jsonl       one line per attempt and per task
 
 ## License
 
-See `LICENSE`.
+Apache-2.0, see `LICENSE`.
